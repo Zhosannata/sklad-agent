@@ -1,0 +1,16 @@
+[project]
+name = "sklad-agent"
+version = "0.1.0"
+description = "AI-агент для планирования закупок на складе"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph",
+    "langchain",
+    "langchain-openai",
+    "python-dotenv",
+    "psycopg[binary]",
+    "sqlalchemy",
+]
+
+[dependency-groups]
+dev = []
