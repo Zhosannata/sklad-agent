@@ -20,7 +20,6 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str
 
-# Глобальная переменная для хранения последнего топа (для кнопки "Сформировать заявку")
 last_top_products = []
 
 def get_period_picker_a2ui():
@@ -71,7 +70,6 @@ async def chat(request: ChatRequest):
     if "период" in lower_msg and not re.search(r'\d{4}-\d{2}-\d{2}', user_message):
         return get_period_picker_a2ui()
 
-    # Логика для кнопки "Да" (формирование заявки)
     if "сформируй заявку" in lower_msg or "сформировать заявку" in lower_msg:
         if not last_top_products:
             return {"type": "markdown", "content": "Я не знаю, на какие товары создавать заявку. Сначала запросите топ товаров."}
@@ -95,14 +93,17 @@ async def chat(request: ChatRequest):
                 except:
                     tool_data = message.content
                 
-                # Запоминаем топ товаров
                 if message.name == "get_top_products" and isinstance(tool_data, list):
                     last_top_products = tool_data
                 
-                # ИСПРАВЛЕНИЕ ДЛЯ ГРАФИКА: Переводим формат прогноза в {date, value}
+                # ИСПРАВЛЕНИЕ ДЛЯ ГРАФИКА: Переводим формат прогноза в {date, value, product}
                 if message.name == "forecast_sales" and isinstance(tool_data, list):
                     tool_data = [
-                        {"date": item.get("month"), "value": item.get("forecasted_quantity")}
+                        {
+                            "date": item.get("month"), 
+                            "value": item.get("forecasted_quantity"),
+                            "product": item.get("product", "Товар")
+                        }
                         for item in tool_data if "month" in item
                     ]
                     
