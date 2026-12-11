@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+/* Жестко перекрашиваем все инпуты и кнопки внутри A2UI */
+a2ui-surface input,
+.a2ui-surface input {
+  background-color: #ffffff !important; /* Белый фон */
+  color: #1e1b4b !important; /* Темно-синий текст */
+  border: 2px solid #c7d2fe !important; /* Светло-синяя рамка */
+  color-scheme: light !important; /* Отключаем черную тему браузера */
+}
+
+a2ui-surface button,
+.a2ui-surface button {
+  background-color: #4f46e5 !important; /* Насыщенно-синий (как кнопка чата) */
+  color: #ffffff !important; /* Белый текст */
+  border: none !important;
+  color-scheme: light !important;
+}
